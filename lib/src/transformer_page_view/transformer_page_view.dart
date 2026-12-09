@@ -15,9 +15,10 @@ import 'index_controller.dart';
 ///
 ///
 ///
-
-const int kMaxValue = 2000000000;
-const int kMiddleValue = 1000000000;
+// Virtual page count for loop mode, must stay small or the framework's max-scroll
+// estimate drifts off an exact multiple of the item extent in debug
+const int kMaxValue = 1000;
+const int kMiddleValue = 500;
 
 ///  Default auto play transition duration (in millisecond)
 const int kDefaultTransactionDuration = 300;
@@ -229,7 +230,6 @@ class TransformerPageView extends StatefulWidget {
     this.itemBuilder,
     this.pageController,
     required this.itemCount,
-    this.clipBehavior = Clip.hardEdge,
   })  : assert(itemCount == 0 || itemBuilder != null || transformer != null),
         duration = duration ??
             const Duration(milliseconds: kDefaultTransactionDuration),
@@ -251,7 +251,6 @@ class TransformerPageView extends StatefulWidget {
     PageTransformer? transformer,
     bool allowImplicitScrolling = false,
     required List<Widget> children,
-    Clip clipBehavior = Clip.hardEdge,
     TransformerPageController? pageController,
   }) {
     return TransformerPageView(
@@ -274,7 +273,6 @@ class TransformerPageView extends StatefulWidget {
       allowImplicitScrolling: allowImplicitScrolling,
       onPageChanged: onPageChanged,
       controller: controller,
-      clipBehavior: clipBehavior
     );
   }
 
@@ -328,8 +326,6 @@ class TransformerPageView extends StatefulWidget {
   final int? index;
 
   final bool allowImplicitScrolling;
-
-  final Clip clipBehavior;
 
   @override
   State<StatefulWidget> createState() => _TransformerPageViewState();
@@ -448,7 +444,6 @@ class _TransformerPageViewState extends State<TransformerPageView> {
       clipBehavior: widget.clipBehavior,
       pageSnapping: widget.pageSnapping,
       reverse: _pageController.reverse,
-      clipBehavior: widget.clipBehavior,
     );
     if (_transformer == null) {
       return child;
